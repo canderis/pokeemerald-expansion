@@ -833,9 +833,9 @@ const struct Tileset gTileset_UnionRoom =
     .callback = NULL,
 };
 
-#else
+#endif
 
-// FRLG tilesets
+// FRLG tilesets are also compiled into Emerald so the Sevii maps can load.
 const struct Tileset gTileset_BuildingFrlg =
 {
     .isCompressed = TRUE,
@@ -1540,4 +1540,3 @@ const struct Tileset gTileset_HallOfFame =
     .callback = NULL,
 };
 
-#endif // IS_FRLG

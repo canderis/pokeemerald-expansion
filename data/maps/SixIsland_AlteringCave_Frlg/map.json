@@ -25,6 +25,13 @@
       "elevation": 3,
       "dest_map": "MAP_SIX_ISLAND_OUTCAST_ISLAND",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 27,
+      "y": 11,
+      "elevation": 3,
+      "dest_map": "MAP_ALTERING_CAVE",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [
