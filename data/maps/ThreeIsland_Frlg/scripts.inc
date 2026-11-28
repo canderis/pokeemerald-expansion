@@ -257,6 +257,7 @@ ThreeIsland_EventScript_BattleBikersScene::
 	removeobject LOCALID_THREE_ISLAND_BIKER5
 	removeobject LOCALID_THREE_ISLAND_BIKER6
 	fadescreenswapbuffers FADE_FROM_BLACK
+	setflag FLAG_HIDE_THREE_ISLAND_BIKERS
 	setvar VAR_MAP_SCENE_THREE_ISLAND, 4
 	releaseall
 	end
@@ -397,8 +398,8 @@ ThreeIsland_Text_IslandBelongsToUs::
 ThreeIsland_Text_GoBackToKanto::
 	.string "We don't need you people bringing\n"
 	.string "your noise and trouble here!\p"
-	.string "We're asking you to go back to\n"
-	.string "KANTO!$"
+	.string "We're asking you to get off\n"
+	.string "our island!$"
 
 ThreeIsland_Text_BossIsOnHisWay::
 	.string "Hey, go cry somewhere else.\n"
@@ -416,7 +417,7 @@ ThreeIsland_Text_WhosGonnaMakeMe::
 
 ThreeIsland_Text_AreYouBossGoBackToKanto::
 	.string "Are you the boss?\n"
-	.string "Go back to KANTO right now!$"
+	.string "Get off our island right now!$"
 
 ThreeIsland_Text_JustGotHerePal::
 	.string "Hah?\p"
@@ -467,8 +468,8 @@ ThreeIsland_Text_Biker1PostBattle::
 	.string "Don't you dare laugh!$"
 
 ThreeIsland_Text_Biker2Intro::
-	.string "Aren't you from KANTO?\n"
-	.string "You should be on our side!$"
+	.string "You look like a tourist.\n"
+	.string "You should have stayed out of this!$"
 
 ThreeIsland_Text_Biker2Defeat::
 	.string "Stop fooling around!$"

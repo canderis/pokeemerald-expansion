@@ -1,23 +1,22 @@
 SixIsland_OutcastIsland_Frlg_MapScripts::
 	.byte 0
 
-SixIsland_OutcastIsland_EventScript_Rocket::
-	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_46, SixIsland_OutcastIsland_Text_RocketIntro, SixIsland_OutcastIsland_Text_RocketDefeat
-	msgbox SixIsland_OutcastIsland_Text_RocketPostBattle, MSGBOX_AUTOCLOSE
+SixIsland_OutcastIsland_EventScript_Nick::
+	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_46, SixIsland_OutcastIsland_Text_NickIntro, SixIsland_OutcastIsland_Text_NickDefeat
+	msgbox SixIsland_OutcastIsland_Text_NickPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_Text_RocketIntro::
-	.string "There're no rare POKéMON around\n"
-	.string "these parts! Not a one!\p"
-	.string "That burns me up, man.\n"
-	.string "I'll take it out on you!$"
+SixIsland_OutcastIsland_Text_NickIntro::
+	.string "I'm literally here all the time and\n"
+	.string "never saw you enter this cave!\p"
+	.string "Where'd you come from?$"
 
-SixIsland_OutcastIsland_Text_RocketDefeat::
-	.string "…Huh?$"
+SixIsland_OutcastIsland_Text_NickDefeat::
+	.string "You came out of nowhere!$"
 
-SixIsland_OutcastIsland_Text_RocketPostBattle::
-	.string "So listen, you haven't seen any\n"
-	.string "rare POKéMON, have you?$"
+SixIsland_OutcastIsland_Text_NickPostBattle::
+	.string "How'd you get to the 6th SEVII\n"
+	.string "ISLE from HOENN through a cave?$"
 
 SixIsland_OutcastIsland_Text_TylorIntro::
 	.string "I'm having no luck at all.\n"

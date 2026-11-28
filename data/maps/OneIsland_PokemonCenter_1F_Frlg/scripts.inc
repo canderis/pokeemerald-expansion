@@ -1,14 +1,7 @@
 OneIsland_PokemonCenter_1F_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, OneIsland_PokemonCenter_1F_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
-	map_script MAP_SCRIPT_ON_LOAD, OneIsland_PokemonCenter_1F_OnLoad
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, OneIsland_PokemonCenter_1F_OnFrame
 	.byte 0
-
-OneIsland_PokemonCenter_1F_OnLoad::
-	call_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, OneIsland_PokemonCenter_1F_EventScript_SetRubyMetatile
-	call_if_set FLAG_IS_CHAMPION, OneIsland_PokemonCenter_1F_EventScript_SetNetworkMachineOn
-	end
 
 OneIsland_PokemonCenter_1F_EventScript_SetRubyMetatile::
 	setmetatile 13, 4, METATILE_PokemonCenterFrlg_NetworkMachine_Ruby, 1
@@ -26,9 +19,7 @@ OneIsland_PokemonCenter_1F_EventScript_SetNetworkMachineOn::
 
 OneIsland_PokemonCenter_1F_OnTransition::
 	setrespawn HEAL_LOCATION_ONE_ISLAND
-	call_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 6, OneIsland_PokemonCenter_1F_EventScript_SetCelioQuestDone
-	call_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 0, OneIsland_PokemonCenter_1F_EventScript_SetBillCelioFirstMeetingPos
-	call_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 2, OneIsland_PokemonCenter_1F_EventScript_SetBillCelioReadyToLeavePos
+	setflag FLAG_HIDE_ONE_ISLAND_POKECENTER_BILL
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_SetCelioQuestDone::
@@ -50,7 +41,6 @@ OneIsland_PokemonCenter_1F_EventScript_SetBillCelioReadyToLeavePos::
 	return
 
 OneIsland_PokemonCenter_1F_OnFrame::
-	map_script_2 VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 0, OneIsland_PokemonCenter_1F_EventScript_MeetCelioScene
 	.2byte 0
 
 OneIsland_PokemonCenter_1F_EventScript_MeetCelioScene::
@@ -196,23 +186,14 @@ OneIsland_PokemonCenter_1F_EventScript_BillGoTakeStroll::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_Celio::
-	lock
-	faceplayer
-	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 7, OneIsland_PokemonCenter_1F_EventScript_CelioGiveBillFact
-	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 6, OneIsland_PokemonCenter_1F_EventScript_CelioJustGivenSapphire
-	goto_if_set FLAG_RECOVERED_SAPPHIRE, OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire
-	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass
-	goto_if_set FLAG_GOT_RUBY, OneIsland_PokemonCenter_1F_EventScript_GiveCelioRuby
-	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 4, OneIsland_PokemonCenter_1F_EventScript_CelioWaitingForRuby
-	specialvar VAR_RESULT, IsNationalPokedexEnabled
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_PokemonCenter_1F_EventScript_CelioRequestRuby
-	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 3, OneIsland_PokemonCenter_1F_EventScript_CelioPlayerMissingNationalDex
-	msgbox OneIsland_PokemonCenter_1F_Text_SorryForBeingPoorHost
-	closemessage
-	applymovement LOCALID_CELIO, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
+	msgbox OneIsland_PokemonCenter_1F_Text_CelioStillStudyingMachine, MSGBOX_NPC
 	end
+
+OneIsland_PokemonCenter_1F_Text_CelioStillStudyingMachine::
+	.string "I'm CELIO.\n"
+	.string "I look after this machine.\p"
+	.string "It still needs a lot of work before\n"
+	.string "it will do anything useful.$"
 
 OneIsland_PokemonCenter_1F_EventScript_CelioGiveBillFact::
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou
@@ -393,11 +374,7 @@ OneIsland_PokemonCenter_1F_EventScript_BattleGirlHoennLinked::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_NetworkMachine::
-	lockall
-	goto_if_set FLAG_IS_CHAMPION, OneIsland_PokemonCenter_1F_EventScript_NetworkMachineLinkedWithHoenn
-	goto_if_set FLAG_SEVII_DETOUR_FINISHED, OneIsland_PokemonCenter_1F_EventScript_NetworkMachineLinkedWithKanto
-	msgbox OneIsland_PokemonCenter_1F_Text_MachineUnderAdjustment
-	releaseall
+	msgbox OneIsland_PokemonCenter_1F_Text_MachineUnderAdjustment, MSGBOX_SIGN
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_NetworkMachineLinkedWithKanto::

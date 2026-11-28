@@ -901,7 +901,7 @@ static const struct MenuAction sMultichoiceList_SeagallopV12[] = {
 };
 
 static const struct MenuAction sMultichoiceList_SeagallopVermilion[] = {
-    {gText_Vermilion},
+    {gText_OneIsland},
     {gText_Exit}
 };
 

@@ -18,27 +18,11 @@ OneIsland_KindleRoad_EmberSpa_EventScript_OldWoman::
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_BlackBelt::
-	lock
-	faceplayer
-	famechecker FAMECHECKER_BRUNO, 3
-	msgbox OneIsland_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion
-	release
+	msgbox OneIsland_KindleRoad_EmberSpa_Text_TrainersComeToSoak, MSGBOX_NPC
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_RockSmashMan::
-	lock
-	faceplayer
-	goto_if_set FLAG_GOT_HM06, OneIsland_KindleRoad_EmberSpa_EventScript_AlreadyGotHM06
-	msgbox OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa
-	giveitem ITEM_HM06
-	setflag FLAG_GOT_HM06
-	msgbox OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06
-	release
-	end
-
-OneIsland_KindleRoad_EmberSpa_EventScript_AlreadyGotHM06::
-	msgbox OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06
-	release
+	msgbox OneIsland_KindleRoad_EmberSpa_Text_SpringWasCarvedByHand, MSGBOX_NPC
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_SpaHeal::
@@ -85,11 +69,21 @@ OneIsland_KindleRoad_EmberSpa_Text_SeeHowSmoothMySkinIs::
 OneIsland_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion::
 	.string "After an honest day of training,\n"
 	.string "nothing beats a relaxing soak in\l"
-	.string "the hot spring pool.\p"
-	.string "BRUNO, who's a senior ahead of me,\n"
-	.string "visits the SPA on occasion.\p"
-	.string "He comes to rehab injuries, both\n"
-	.string "his own and his POKéMON's.$"
+	.string "the hot spring pool.$"
+
+OneIsland_KindleRoad_EmberSpa_Text_TrainersComeToSoak::
+	.string "Trainers come from all over to\n"
+	.string "soak here after a hard day.\p"
+	.string "The water is good for sore\n"
+	.string "POKéMON, too.$"
+
+OneIsland_KindleRoad_EmberSpa_Text_SpringWasCarvedByHand::
+	.string "Hot springs go hand-in-hand with\n"
+	.string "volcanoes.\p"
+	.string "Someone carved this pool out of\n"
+	.string "a boulder years ago.\p"
+	.string "It's still the best soak on\n"
+	.string "the island.$"
 
 OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa::
 	.string "Hot springs go hand-in-hand with\n"

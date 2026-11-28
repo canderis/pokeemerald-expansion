@@ -1,15 +1,25 @@
 SixIsland_DottedHole_SapphireRoom_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SixIsland_DottedHole_SapphireRoom_OnTransition
 	.byte 0
+
+SixIsland_DottedHole_SapphireRoom_OnTransition::
+	setflag FLAG_HIDE_DOTTED_HOLE_SCIENTIST
+	end
 
 SixIsland_DottedHole_SapphireRoom_EventScript_Sapphire::
 	lock
 	faceplayer
+	checkitemspace ITEM_SAPPHIRE
+	goto_if_eq VAR_RESULT, FALSE, SixIsland_DottedHole_SapphireRoom_EventScript_NoRoomForSapphire
+	additem ITEM_SAPPHIRE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM
 	message SixIsland_DottedHole_SapphireRoom_Text_FoundSapphire
 	waitmessage
 	waitfanfare
 	closemessage
+	removeobject LOCALID_SAPPHIRE
+	setflag FLAG_HIDE_SAPPHIRE
 	setobjectxyperm LOCALID_DOTTED_HOLE_THIEF, 5, 0
 	addobject LOCALID_DOTTED_HOLE_THIEF
 	playse SE_FALL
@@ -33,11 +43,6 @@ SixIsland_DottedHole_SapphireRoom_EventScript_Sapphire::
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox SixIsland_DottedHole_SapphireRoom_Text_IWasRightInTailingYou
 	closemessage
-	call_if_eq VAR_FACING, DIR_NORTH, SixIsland_DottedHole_SapphireRoom_EventScript_ThiefGetSapphireNorth
-	call_if_eq VAR_FACING, DIR_SOUTH, SixIsland_DottedHole_SapphireRoom_EventScript_ThiefGetSapphireSouth
-	call_if_eq VAR_FACING, DIR_EAST, SixIsland_DottedHole_SapphireRoom_EventScript_ThiefGetSapphireEast
-	call_if_eq VAR_FACING, DIR_WEST, SixIsland_DottedHole_SapphireRoom_EventScript_ThiefGetSapphireWest
-	removeobject LOCALID_SAPPHIRE
 	call_if_eq VAR_FACING, DIR_NORTH, SixIsland_DottedHole_SapphireRoom_EventScript_PlayerFaceThiefLeft2
 	call_if_eq VAR_FACING, DIR_SOUTH, SixIsland_DottedHole_SapphireRoom_EventScript_PlayerFaceThiefLeft2
 	call_if_eq VAR_FACING, DIR_EAST, SixIsland_DottedHole_SapphireRoom_EventScript_PlayerFaceThiefDown2
@@ -52,6 +57,12 @@ SixIsland_DottedHole_SapphireRoom_EventScript_Sapphire::
 	delay 35
 	removeobject LOCALID_DOTTED_HOLE_THIEF
 	setflag FLAG_LEARNED_YES_NAH_CHANSEY
+	setflag FLAG_HIDE_DOTTED_HOLE_SCIENTIST
+	release
+	end
+
+SixIsland_DottedHole_SapphireRoom_EventScript_NoRoomForSapphire::
+	msgbox SixIsland_DottedHole_SapphireRoom_Text_NoRoomForSapphire
 	release
 	end
 
@@ -222,19 +233,7 @@ SixIsland_DottedHole_SapphireRoom_EventScript_BrailleMessage::
 	braillemessage_wait Braille_Text_LetTheTwo
 	braillemessage_wait Braille_Text_Glittering
 	braillemessage_wait Braille_Text_Stones
-	braillemessage_wait Braille_Text_OneInRed
-	braillemessage_wait Braille_Text_OneInBlue
-	braillemessage_wait Braille_Text_ConnectThe
-	braillemessage_wait Braille_Text_Past
-	braillemessage_wait Braille_Text_TwoFriends
-	braillemessage_wait Braille_Text_Sharing
-	braillemessage_wait Braille_Text_PowerOpen
-	braillemessage_wait Braille_Text_AWindowTo
-	braillemessage_wait Braille_Text_ANewWorld
-	braillemessage_wait Braille_Text_ThatGlows
-	braillemessage_wait Braille_Text_TheNext
-	braillemessage_wait Braille_Text_WorldWaits
-	braillemsgbox Braille_Text_ForYou
+	braillemsgbox Braille_Text_OneInRed
 	releaseall
 	end
 
@@ -247,18 +246,17 @@ SixIsland_DottedHole_SapphireRoom_Text_IWasRightInTailingYou::
 	.string "I was right in tailing you!$"
 
 SixIsland_DottedHole_SapphireRoom_Text_SellToTeamRocketTellPassword::
-	.string "I knew that there was a SAPPHIRE\n"
-	.string "here, so it belongs to me!\p"
-	.string "I'll sell it to TEAM ROCKET for\n"
-	.string "serious money.\p"
-	.string "…D-don't glare at me like that!\p"
-	.string "If you want it back, why don't you\n"
-	.string "go get it after I sell it?\p"
-	.string "I'll even tell you one of the\n"
-	.string "passwords to TEAM ROCKET's\l"
-	.string "WAREHOUSE.\p"
-	.string "The WAREHOUSE password I know is\n"
+	.string "You're keeping it? Fine.\p"
+	.string "TEAM ROCKET wanted that stone.\n"
+	.string "I'm not fighting you for it.\p"
+	.string "Their WAREHOUSE on FIVE ISLAND\n"
+	.string "uses two passwords.\p"
+	.string "The one I know is\n"
 	.string "“Yes, nah, CHANSEY.”\p"
 	.string "I'm done.\n"
 	.string "Don't think badly of me!$"
+
+SixIsland_DottedHole_SapphireRoom_Text_NoRoomForSapphire::
+	.string "The SAPPHIRE is still here, but\n"
+	.string "your BAG is full.$"
 

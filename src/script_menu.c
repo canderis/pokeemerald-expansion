@@ -1246,7 +1246,7 @@ void DrawSeagallopDestinationMenu(void)
     }
     else
     {
-        destinationId = SEAGALLOP_VERMILION_CITY;
+        destinationId = SEAGALLOP_ONE_ISLAND;
         numItems = 6;
         top = 0;
     }
@@ -1265,7 +1265,7 @@ void DrawSeagallopDestinationMenu(void)
 
         // Wrap around
         if (destinationId == SEAGALLOP_SEVEN_ISLAND + 1)
-            destinationId = SEAGALLOP_VERMILION_CITY;
+            destinationId = SEAGALLOP_ONE_ISLAND;
     }
     AddTextPrinterParameterized(windowId, FONT_NORMAL, sText_Other, cursorWidth, i * 16 + 2, TEXT_SKIP_DRAW, NULL);
     i++;
@@ -1319,10 +1319,12 @@ u16 GetSelectedSeagallopDestination(void)
             return SEAGALLOP_MORE;
         else if (gSpecialVar_Result == 5)
             return MULTI_B_PRESSED;
-        else if (gSpecialVar_Result >= gSpecialVar_0x8004)
-            return gSpecialVar_Result + 1;
+        else if (gSpecialVar_0x8004 >= SEAGALLOP_ONE_ISLAND
+              && gSpecialVar_0x8004 < SEAGALLOP_ONE_ISLAND + 4
+              && gSpecialVar_Result >= gSpecialVar_0x8004 - SEAGALLOP_ONE_ISLAND)
+            return gSpecialVar_Result + SEAGALLOP_ONE_ISLAND + 1;
         else
-            return gSpecialVar_Result;
+            return gSpecialVar_Result + SEAGALLOP_ONE_ISLAND;
     }
-    return SEAGALLOP_VERMILION_CITY;
+    return SEAGALLOP_ONE_ISLAND;
 }

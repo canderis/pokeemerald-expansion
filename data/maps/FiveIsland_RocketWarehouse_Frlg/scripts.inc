@@ -45,19 +45,11 @@ FiveIsland_RocketWarehouse_EventScript_Admin2Trigger::
 
 FiveIsland_RocketWarehouse_EventScript_Gideon::
 	trainerbattle_single TRAINER_SCIENTIST_GIDEON, FiveIsland_RocketWarehouse_Text_GideonIntro, FiveIsland_RocketWarehouse_Text_GideonDefeat, FiveIsland_RocketWarehouse_EventScript_DefeatedGideon
-	goto_if_set FLAG_IS_CHAMPION, FiveIsland_RocketWarehouse_EventScript_MentionGiovannisKid
 	msgbox FiveIsland_RocketWarehouse_Text_GetLostLeaveMeBe, MSGBOX_AUTOCLOSE
-	end
-
-FiveIsland_RocketWarehouse_EventScript_MentionGiovannisKid::
-	famechecker FAMECHECKER_GIOVANNI, 5
-	msgbox FiveIsland_RocketWarehouse_Text_GiovannisKidHasRedHair, MSGBOX_AUTOCLOSE
 	end
 
 FiveIsland_RocketWarehouse_EventScript_DefeatedGideon::
 	msgbox FiveIsland_RocketWarehouse_Text_GideonPostBattle
-	setflag FLAG_RECOVERED_SAPPHIRE
-	giveitem ITEM_SAPPHIRE
 	release
 	end
 
@@ -281,10 +273,10 @@ FiveIsland_RocketWarehouse_Text_ReportWithGraphsAndText::
 	.string "It's too difficult to understand…$"
 
 FiveIsland_RocketWarehouse_Text_GideonIntro::
-	.string "I almost managed to sell the\n"
-	.string "SAPPHIRE for huge money…\p"
-	.string "Then, you just had to come along\n"
-	.string "and blow the whole deal apart!\p"
+	.string "I was supposed to buy a SAPPHIRE\n"
+	.string "off some fool in the ruins…\p"
+	.string "He never showed. And now you're\n"
+	.string "here poking around!\p"
 	.string "Fufu… Fufufufu…\n"
 	.string "There's no forgiveness for you!$"
 
@@ -293,8 +285,8 @@ FiveIsland_RocketWarehouse_Text_GideonDefeat::
 	.string "Darn! Darn!$"
 
 FiveIsland_RocketWarehouse_Text_GideonPostBattle::
-	.string "If I can't sell it, it's worthless!\n"
-	.string "Go ahead, take it!$"
+	.string "The deal's ruined anyway.\n"
+	.string "Get out of here!$"
 
 FiveIsland_RocketWarehouse_Text_GetLostLeaveMeBe::
 	.string "What do you want now?\n"

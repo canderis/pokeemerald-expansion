@@ -148,16 +148,7 @@ TwoIsland_JoyfulGameCorner_EventScript_LostellesDaddy::
 
 TwoIsland_JoyfulGameCorner_EventScript_GiveDaddyMeteorite::
 	goto_if_set FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE, TwoIsland_JoyfulGameCorner_EventScript_ReceiveMoonStone
-	msgbox TwoIsland_JoyfulGameCorner_Text_ThisIsForMe
-	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 2
-	textcolor NPC_TEXT_COLOR_NEUTRAL
-	playfanfare MUS_OBTAIN_TMHM
-	message TwoIsland_JoyfulGameCorner_Text_HandedMeteoriteToLostellesDaddy
-	waitmessage
-	waitfanfare
-	call EventScript_RestorePrevTextColor
-	removeitem ITEM_METEORITE
-	msgbox TwoIsland_JoyfulGameCorner_Text_OhThisIsFromBill
+	msgbox TwoIsland_JoyfulGameCorner_Text_ThankYouForFindingLostelle
 	goto TwoIsland_JoyfulGameCorner_EventScript_ReceiveMoonStone
 	end
 
@@ -263,6 +254,11 @@ TwoIsland_JoyfulGameCorner_Text_YouRescuedLostelle::
 TwoIsland_JoyfulGameCorner_Text_LostelleItsOkayDaddy::
 	.string "LOSTELLE: It's okay, Daddy.\n"
 	.string "I got to be friends with {PLAYER}!$"
+
+TwoIsland_JoyfulGameCorner_Text_ThankYouForFindingLostelle::
+	.string "You found LOSTELLE!\n"
+	.string "I can't thank you enough.\p"
+	.string "Please, take this.$"
 
 TwoIsland_JoyfulGameCorner_Text_ThisIsForMe::
 	.string "Oh, what's that?\n"

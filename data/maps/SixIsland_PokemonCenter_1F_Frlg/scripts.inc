@@ -65,8 +65,8 @@ SixIsland_PokemonCenter_1F_EventScript_RivalLeave::
 	playse SE_EXIT
 	delay 35
 	removeobject LOCALID_SIX_ISLAND_RIVAL
+	setflag FLAG_HIDE_SIX_ISLAND_POKECENTER_RIVAL
 	setvar VAR_MAP_SCENE_SIX_ISLAND_POKEMON_CENTER_1F, 1
-	setvar VAR_MAP_SCENE_FOUR_ISLAND, 1
 	releaseall
 	end
 

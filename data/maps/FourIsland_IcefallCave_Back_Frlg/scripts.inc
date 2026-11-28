@@ -203,9 +203,9 @@ FourIsland_IcefallCave_Back_Text_ShutItLadyLeaveUsBe::
 	.string "steamed up!$"
 
 FourIsland_IcefallCave_Back_Text_LoreleiPlayerHelpMeKickPoachersOut::
-	.string "LORELEI: {PLAYER}?!\n"
+	.string "LORELEI: You there!\n"
 	.string "What are you doing here?\p"
-	.string "No, we can catch up later.\n"
+	.string "No, that can wait.\n"
 	.string "Right now, I need your help.\p"
 	.string "Help me kick these poachers out\n"
 	.string "before they do anything else.\p"

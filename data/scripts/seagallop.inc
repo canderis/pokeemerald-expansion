@@ -131,7 +131,6 @@ EventScript_SeviiDestinationsPage1::
 	waitstate
 	specialvar VAR_0x8006, GetSelectedSeagallopDestination
 	switch VAR_0x8006
-	case SEAGALLOP_VERMILION_CITY, EventScript_SailToVermilionCity
 	case SEAGALLOP_ONE_ISLAND,     EventScript_SailToOneIsland
 	case SEAGALLOP_TWO_ISLAND,     EventScript_SailToTwoIsland
 	case SEAGALLOP_THREE_ISLAND,   EventScript_SailToThreeIsland

@@ -1,14 +1,13 @@
 OneIsland_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, OneIsland_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, OneIsland_OnFrame
 	.byte 0
 
 OneIsland_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_ONE_ISLAND
+	setflag FLAG_HIDE_ONE_ISLAND_BILL
 	end
 
 OneIsland_OnFrame::
-	map_script_2 VAR_MAP_SCENE_ONE_ISLAND_HARBOR, 2, OneIsland_EventScript_EnterOneIslandFirstTime
 	.2byte 0
 
 OneIsland_EventScript_EnterOneIslandFirstTime::
@@ -75,12 +74,7 @@ OneIsland_Movement_BillEnterPokeCenter::
 	step_end
 
 OneIsland_EventScript_OldMan::
-	lock
-	faceplayer
-	goto_if_set FLAG_IS_CHAMPION, OneIsland_EventScript_OldManLinkHoenn
-	goto_if_set FLAG_SEVII_DETOUR_FINISHED, OneIsland_EventScript_OldManLinkKanto
-	msgbox OneIsland_Text_LuckyToHaveCelioHere
-	release
+	msgbox OneIsland_Text_LuckyToHaveCelioHere, MSGBOX_NPC
 	end
 
 OneIsland_EventScript_OldManLinkKanto::
@@ -126,12 +120,8 @@ OneIsland_Text_LuckyToHaveCelioHere::
 	.string "the middle of nowhere.\p"
 	.string "We're lucky to have an upstanding\n"
 	.string "young man like CELIO here.\p"
-	.string "My granddaughter was in a tizzy\n"
-	.string "over CELIO's friend.\p"
-	.string "Something about a famous\n"
-	.string "POKéMANIAC?\p"
-	.string "I'm not sure what that means, but\n"
-	.string "CELIO is quite the man!$"
+	.string "He looks after the NET CENTER\n"
+	.string "all on his own.$"
 
 OneIsland_Text_HavePCLinkageWithKanto::
 	.string "My granddaughter was in a tizzy\n"

@@ -14,7 +14,7 @@ MtEmber_Exterior_EventScript_RocketsFaceDown::
 	return
 
 MtEmber_Exterior_OnLoad::
-	call_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 4, MtEmber_Exterior_EventScript_OpenCave
+	call MtEmber_Exterior_EventScript_OpenCave
 	end
 
 MtEmber_Exterior_EventScript_OpenCave::
@@ -24,9 +24,7 @@ MtEmber_Exterior_EventScript_OpenCave::
 MtEmber_Exterior_EventScript_Grunt1::
 	lock
 	goto_if_defeated TRAINER_TEAM_ROCKET_GRUNT_43, MtEmber_Exterior_EventScript_Grunt1Defeated
-	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 4, MtEmber_Exterior_EventScript_BattleGrunt1
-	msgbox MtEmber_Exterior_Text_WellTryDiggingHere
-	release
+	goto MtEmber_Exterior_EventScript_BattleGrunt1
 	end
 
 MtEmber_Exterior_EventScript_Grunt1Defeated::
@@ -59,12 +57,7 @@ MtEmber_Exterior_EventScript_Grunt2::
 	lock
 	faceplayer
 	goto_if_defeated TRAINER_TEAM_ROCKET_GRUNT_44, MtEmber_Exterior_EventScript_DefeatedGrunt2
-	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 4, MtEmber_Exterior_EventScript_BattleGrunt2
-	msgbox MtEmber_Exterior_Text_YoureInTheWayGetLost
-	closemessage
-	applymovement LOCALID_MT_EMBER_GRUNT2, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
+	goto MtEmber_Exterior_EventScript_BattleGrunt2
 	end
 
 MtEmber_Exterior_EventScript_DefeatedGrunt2::

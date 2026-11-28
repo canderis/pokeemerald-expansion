@@ -10,6 +10,14 @@ FourIsland_OnTransition::
 	end
 
 FourIsland_EventScript_ShowRival::
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, FourIsland_EventScript_ShowBrendan
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_MAY_NORMAL
+	clearflag FLAG_HIDE_FOUR_ISLAND_RIVAL
+	return
+
+FourIsland_EventScript_ShowBrendan::
+	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_BRENDAN_NORMAL
 	clearflag FLAG_HIDE_FOUR_ISLAND_RIVAL
 	return
 
@@ -25,10 +33,26 @@ FourIsland_OnFrame::
 
 FourIsland_EventScript_RivalScene::
 	lockall
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, FourIsland_EventScript_BrendanScene
+	textcolor NPC_TEXT_COLOR_FEMALE
+	playbgm MUS_ENCOUNTER_MAY, 0
+	call FourIsland_EventScript_RivalApproach
+	msgbox FourIsland_Text_MayAlreadyGotEgg
+	goto FourIsland_EventScript_RivalLeave
+	end
+
+FourIsland_EventScript_BrendanScene::
 	textcolor NPC_TEXT_COLOR_MALE
+	playbgm MUS_ENCOUNTER_BRENDAN, 0
+	call FourIsland_EventScript_RivalApproach
+	msgbox FourIsland_Text_BrendanAlreadyGotEgg
+	goto FourIsland_EventScript_RivalLeave
+	end
+
+FourIsland_EventScript_RivalApproach::
 	applymovement LOCALID_FOUR_ISLAND_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
-	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
 	applymovement LOCALID_FOUR_ISLAND_RIVAL, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement LOCALID_FOUR_ISLAND_RIVAL, Common_Movement_Delay48
@@ -36,7 +60,9 @@ FourIsland_EventScript_RivalScene::
 	delay 25
 	applymovement LOCALID_FOUR_ISLAND_RIVAL, FourIsland_Movement_RivalApproach
 	waitmovement 0
-	msgbox FourIsland_Text_RivalAlreadyGotEggBeSmellingYa
+	return
+
+FourIsland_EventScript_RivalLeave::
 	closemessage
 	applymovement LOCALID_PLAYER, FourIsland_Movement_PlayerWatchRivalExit
 	applymovement LOCALID_FOUR_ISLAND_RIVAL, FourIsland_Movement_RivalExit
@@ -45,6 +71,7 @@ FourIsland_EventScript_RivalScene::
 	playse SE_EXIT
 	delay 35
 	removeobject LOCALID_FOUR_ISLAND_RIVAL
+	setflag FLAG_HIDE_FOUR_ISLAND_RIVAL
 	setvar VAR_MAP_SCENE_FOUR_ISLAND, 1
 	releaseall
 	end
@@ -176,26 +203,28 @@ FourIsland_Text_LoreleiMetLaprasAsChild::
 	.string "Perhaps that POKéMON has been with\n"
 	.string "her ever since.$"
 
-FourIsland_Text_RivalAlreadyGotEggBeSmellingYa::
-	.string "{RIVAL}: Hey!\n"
-	.string "{PLAYER}!\p"
-	.string "What are you doing here in the\n"
-	.string "SEVII ISLANDS?\p"
-	.string "You should quit copying me,\n"
-	.string "you know?\p"
-	.string "Anyways, I already got my POKéMON\n"
-	.string "EGG, so I'm done with this island.\p"
-	.string "Heh, I bet you don't even know\n"
-	.string "about POKéMON EGGS.\p"
-	.string "You'll never fill your NATIONAL\n"
-	.string "POKéDEX that way.\p"
-	.string "By the way, I saw someone we both\n"
-	.string "know on this island.\p"
-	.string "Why don't you go look around if\n"
-	.string "it makes you curious?\p"
-	.string "Me, I don't have the time to\n"
-	.string "waste.\p"
-	.string "Be smelling ya!$"
+FourIsland_Text_MayAlreadyGotEgg::
+	.string "MAY: {PLAYER}{KUN}!\n"
+	.string "You're here, too?\p"
+	.string "I just picked up a POKéMON EGG\n"
+	.string "from the DAY CARE.\p"
+	.string "Have you ever seen one?\n"
+	.string "It's a mystery, isn't it?\p"
+	.string "I can't wait to see what hatches.\n"
+	.string "I'm heading out.\p"
+	.string "Let's meet again,\n"
+	.string "{PLAYER}{KUN}!$"
+
+FourIsland_Text_BrendanAlreadyGotEgg::
+	.string "BRENDAN: Hey, {PLAYER}.\p"
+	.string "I already got a POKéMON EGG\n"
+	.string "from the DAY CARE here.\p"
+	.string "You should look into it.\n"
+	.string "There's a lot you can learn\l"
+	.string "from how POKéMON are born.\p"
+	.string "I'm raising mine on the road.\n"
+	.string "If I see you out there, I'll\l"
+	.string "show you how it's grown.$"
 
 FourIsland_Text_LoreleiHasLotsOfStuffedDolls::
 	.string "Oh, you found me!\n"
