@@ -1715,7 +1715,11 @@ u32 AllocSpritePalette(u16 tag)
 u32 IndexOfSpritePaletteTag(u16 tag)
 {
     u32 i;
-    for (i = gReservedSpritePaletteCount; i < 16; i++)
+    // Free slots stay above the reserved range. A real tag may already
+    // be loaded into a reserved slot, so those have to be visible too.
+    u32 start = (tag == TAG_NONE) ? gReservedSpritePaletteCount : 0;
+
+    for (i = start; i < 16; i++)
         if (sSpritePaletteTags[i] == tag)
             return i;
 
